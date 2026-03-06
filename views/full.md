@@ -1,0 +1,11 @@
+REQUEST_NAME: {{request_name}}
+REQUEST_TYPE: {{request_type}}
+CHANNEL: {{channel}}
+COUNTRY: {{country}}
+DESCRIPTION: {{request_description}}
+EXPECTED_SCOPE_AUTH: {{expected_scope_auth}}
+PLATFORMS: {{platforms_impacted}}
+CUSTOMERS: {{estimated_customers_impacted}}
+EMPLOYEES: {{estimated_employees_impacted}}
+BENEFITS: {{benefits}}
+FINANCIAL: {{financial_benefits}}

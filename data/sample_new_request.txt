@@ -1,0 +1,14 @@
+N2C Refer a Friend Program
+*Request Type:* New Initiative
+*Request Description:* Allow Easy web, and Mobile to pass SAML asset to CIRA
+*Mainframe Affected:* No
+*Channel:* Digital
+*Funding:* Yes
+*Roadmap Plan:* Yes
+*Impact of Not Doing:* Feature delivery gets impacted
+*Platforms Impacted:* ECMS - Enterprise Client Management Solutions
+*Benefits:* Customer Experience
+*Customer Experience - Financial Benefits:* $1 - $5MM, 2 Years
+*Next Evolution of Work - OKR(s) Applicable:* EAJ OKR 2.1
+*Estimated Customers Impacted:* 500,001+
+*Estimated Employees Impacted:* 0 - 5000

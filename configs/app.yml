@@ -1,0 +1,167 @@
+tshirt_sizer:
+  version: "0.1"
+
+  sizes:
+    ordered: [XXS, XS, S, M, L, XL, XXL]
+    ai_estimatable: [XXS, XS, S, M, L]
+    manual_only: [XL, XXL]
+
+  llm:
+    endpoint: "http://localhost:8000/v1/chat/completions"
+    model: "qwen2.5"
+    api_key_env: "LLM_API_KEY"
+    timeout_s: 120
+    temperature: 0.2
+    max_tokens: 900
+
+  embeddings:
+    endpoint: "http://localhost:8000/v1/embeddings"
+    model: "snowflake-embed"
+    api_key_env: "EMBED_API_KEY"
+    timeout_s: 60
+
+  prompts:
+    rubric_snippet_path: "prompts/rubric_short.md"
+    rubric_yaml_path: "configs/rubric.yml"
+    system_classifier_path: "prompts/system_classifier.md"
+    user_classifier_template_path: "prompts/user_classifier_template.md"
+    extractor_system_path: "prompts/system_extractor.md"
+    extractor_user_template_path: "prompts/user_extractor_template.md"
+    enricher_system_path: "prompts/system_enricher.md"
+    enricher_user_template_path: "prompts/user_enricher_template.md"
+
+  storage:
+    chroma_dir: ".chroma"
+    collection: "request_past_records_v1"
+    distance: "cosine"
+
+  indexing:
+    views:
+      - name: "full"
+        template: "views/full.md"
+      - name: "scope"
+        template: "views/scope.md"
+      - name: "meta"
+        template: "views/meta.md"
+      - name: "rubric_features"
+        template: "views/rubric_features.md"
+
+  retrieval:
+    query_views:
+      - name: "full"
+        weight: 0.50
+        top_k: 40
+      - name: "scope"
+        weight: 0.35
+        top_k: 40
+      - name: "meta"
+        weight: 0.15
+        top_k: 20
+
+    candidate_pool:
+      max_unique_records: 80
+      final_top_n: 40
+      score_aggregation: "weighted_sum"
+      min_similarity: 0.12
+
+    dedupe:
+      enabled: true
+      strategy: "record_id"
+      semantic_threshold: 0.94
+
+  curation:
+    example_pack:
+      target_examples: 10
+      min_examples: 8
+      max_examples: 12
+
+    example_rendering:
+      include_record_id: true
+      max_bullets_per_example: 3
+      max_chars_description: 180
+
+    diversification:
+      enforce_label_diversity: true
+      max_same_label_ratio: 0.80
+      contrast_injection:
+        enabled: true
+        count: 2
+        adjacent_only: true
+
+  classifiers:
+    packs:
+      - id: "C1_nearest"
+        selection:
+          mode: "top_n"
+          n_from_top: 10
+          allow_contrast_injection: true
+
+      - id: "C2_balanced"
+        selection:
+          mode: "balanced"
+          per_label_cap: 2
+          target_total: 10
+          backfill_from_candidate_pool: true
+
+      - id: "C3_boundary"
+        selection:
+          mode: "boundary"
+          center_label_heuristic: "top12_mode"
+          adjacent_labels_count: 1
+          quotas:
+            center: 4
+            lower_adjacent: 4
+            upper_adjacent: 2
+
+      - id: "C4_rubric"
+        selection:
+          mode: "rubric"
+          require_rubric_tags: true
+          exact_match_count: 4
+          one_tag_off_count: 4
+          counterexample_count: 2
+
+      - id: "C5_risk"
+        selection:
+          mode: "risk"
+          always_include_labels: [L]
+          always_include_count: 2
+          big_change_keywords:
+            - "major architectural"
+            - "multiple business lines"
+            - "significant dependencies"
+            - "multi-system"
+            - "major customer integration"
+          keyword_hit_count: 3
+          fill_with_nearest: true
+
+  ensemble:
+    method: "avg_probs"
+    weights:
+      C1_nearest: 0.25
+      C2_balanced: 0.20
+      C3_boundary: 0.20
+      C4_rubric: 0.20
+      C5_risk: 0.15
+
+  gating:
+    out_of_scope:
+      hard_keywords:
+        - "leadership proposal"
+        - "enterprise-wide"
+        - "new application of function"
+        - "major architectural change"
+      action: "manual"
+
+    auto_assign:
+      min_top1_prob: 0.60
+      min_margin_top1_top2: 0.12
+      min_agreement: 3
+
+    if_not_confident:
+      action: "top2_and_questions"
+      max_questions: 4
+
+  cache:
+    dir: ".cache"
+    enabled: true

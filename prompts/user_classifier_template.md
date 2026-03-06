@@ -1,0 +1,10 @@
+RUBRIC:
+{{RUBRIC}}
+
+NEW_REQUEST_JSON:
+{{NEW_JSON}}
+
+CURATED_EXAMPLES (each has label):
+{{EXAMPLES}}
+
+Return STRICT JSON only.

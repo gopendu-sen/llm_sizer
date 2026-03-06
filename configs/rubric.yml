@@ -1,0 +1,39 @@
+rubric:
+  title: "Request T-Shirt Sizing Rubric"
+  sizes:
+    - size: "XXS"
+      summary: "Single system, configuration-only or very minor code change."
+      typical_work:
+        - "Config only or minimal change"
+        - "Regression testing"
+    - size: "XS"
+      summary: "<= 1 system, minor code changes + regression; onboarding to existing platform capability."
+      typical_work:
+        - "Minor code change"
+        - "Regression testing"
+        - "Enable/consume existing platform capability"
+    - size: "S"
+      summary: "2+ systems OR new capability implementation; feature enhancement with testing."
+      typical_work:
+        - "Multi-system touchpoints"
+        - "New capability (complexity dependent)"
+        - "Feature enhancement + testing"
+    - size: "M"
+      summary: "Multi-system with significant dependencies; major customer integration."
+      typical_work:
+        - "Significant dependencies"
+        - "Consumer system must build to integrate"
+        - "Non-trivial coordination/testing"
+    - size: "L"
+      summary: "New feature impacting multiple systems & multiple business lines; major architectural changes."
+      typical_work:
+        - "Multiple business lines"
+        - "Major architectural changes"
+        - "High dependency/coordination"
+  out_of_scope:
+    sizes: ["XL", "XXL"]
+    route_to: "MANUAL"
+    reason: "Very large initiatives / leadership proposals / enterprise-wide changes"
+  manual_bucket:
+    size: "MANUAL"
+    summary: "Route to manual estimation (insufficient info or out-of-scope)."

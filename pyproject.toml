@@ -1,0 +1,5 @@
+[project]
+name = "request-sizer"
+version = "0.1.0"
+description = "LLM-only request t-shirt sizing estimator with Chroma RAG and configurable context curation."
+requires-python = ">=3.10"
